@@ -37,20 +37,23 @@ class Fichier extends Systeme {
 
     @Override
     public void afficher(String indent) {
-  
+
+          System.out.println(indent + "|- " + nom);
     }
 }
 
 class Dossier extends Systeme {
+    private List<Systeme> children = new ArrayList<>();
 
   public Dossier(String nom, String taille, String modification, int auteur) {
         super(nom, taille, modification, auteur);
     }
 
+
   @Override
   public void afficher(String indent) {
     
-    throw new UnsupportedOperationException("Unimplemented method 'afficher'");
+     System.out.println(indent + "- " + nom);
   }
   
 }
